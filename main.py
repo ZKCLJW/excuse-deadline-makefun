@@ -7,14 +7,14 @@ someone messaging their manager before a meeting, to /output/entry.txt
 """
 import os
 
-LINE = "The deck is ready, but the last slide is open on the conference room computer, and the room is booked until Thursday."
+LINE = "The deck is done. The only copy is on the laptop in the conference room, and the room is booked until Thursday."
 
 
 def build_line():
     """Return the excuse line, assembled from its flat, ordinary parts."""
     parts = [
-        "The deck is ready,",
-        "but the last slide is open on the conference room computer,",
+        "The deck is done.",
+        "The only copy is on the laptop in the conference room,",
         "and the room is booked until Thursday.",
     ]
     return " ".join(parts)

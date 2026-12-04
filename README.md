@@ -5,15 +5,15 @@ program that writes one line to `/output/entry.txt`.
 
 ## The line
 
-> The deck is ready, but the last slide is open on the conference room computer, and the room is booked until Thursday.
+> The deck is done. The only copy is on the laptop in the conference room, and the room is booked until Thursday.
 
-A deadpan excuse pinned to one ordinary detail: the finished deck's last slide is sitting open on a conference room computer, and the room itself is booked until Thursday — flat, plausible, and it stops where the laugh would be.
+A deadpan excuse pinned to one ordinary detail: the finished deck exists in exactly one place — a laptop sitting in the conference room — and the room itself is booked until Thursday. Flat, plausible, and it stops where the laugh would be.
 
 ## Run it
 
 ```sh
 mkdir -p out
-MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.txt (117 characters)
+MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.txt (111 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
