@@ -1,46 +1,57 @@
-#!/usr/bin/env python3
-"""The Best One-Line Excuse for Missing a Deadline - make.fun entry.
+"""One deadpan line explaining a missed deadline.
 
-Writes one deadpan line explaining a missed deadline, in the voice of
-someone messaging their manager before a meeting, to /output/entry.txt
-(or $MAKEFUN_OUTPUT_DIR/entry.txt).
+The program holds a single excuse, checks that it fits the competition
+gate (plain text, 1 to 280 characters, no stray whitespace at either
+end), and writes it to ``entry.txt`` inside the output directory.
+
+Only the Python standard library is used. There is no randomness, no
+clock, and no network access, so repeated runs produce the same file
+byte for byte.
 """
+
 import os
+import sys
 
-LINE = "The deck is done. The only copy is on the laptop in the conference room, and the room is booked until Thursday."
+# The excuse itself. One sentence, flat tone, one ordinary detail.
+EXCUSE = (
+    "I had the draft ready at nine, but the VPN dropped during the "
+    "save and the autosave kept the version from Tuesday."
+)
 
-
-def build_line():
-    """Return the excuse line, assembled from its flat, ordinary parts."""
-    parts = [
-        "The deck is done.",
-        "The only copy is on the laptop in the conference room,",
-        "and the room is booked until Thursday.",
-    ]
-    return " ".join(parts)
+MAX_LENGTH = 280
 
 
-def validate(line):
-    """Check the gate: 1-280 characters of UTF-8 text, not only whitespace.
+def gate_ok(text):
+    """Return True when *text* satisfies the competition's gate."""
+    if not text:
+        return False
+    if text != text.strip():
+        return False
+    if len(text) > MAX_LENGTH:
+        return False
+    return True
 
-    Returns the character count so the caller can record or assert on it.
-    """
-    assert isinstance(line, str), "line must be a string"
-    assert 1 <= len(line) <= 280, f"line is {len(line)} chars, gate needs 1-280"
-    assert line.strip() == line, "line must not have leading or trailing whitespace"
-    assert line == LINE, "built line must match the reviewed excuse line"
-    return len(line)
+
+def output_folder():
+    """Resolve where entry.txt goes: env override, else /output."""
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    return folder
 
 
 def main():
-    line = build_line()
-    char_count = validate(line)
-    assert char_count == len(LINE), f"validated {char_count} chars, expected {len(LINE)}"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(line)
+    if not gate_ok(EXCUSE):
+        print("error: excuse fails the 1-280 character gate", file=sys.stderr)
+        return 1
+
+    folder = output_folder()
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(EXCUSE)
+
+    print("wrote %s (%d characters)" % (target, len(EXCUSE)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
